@@ -20,7 +20,12 @@
   .b3 { width: 220px; height: 220px; background: #b3e0ff; top: 40%; right: 10%; animation-delay: -9s; }
   @keyframes drift { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(30px,-30px) scale(1.1);} }
 
-  .ui { position: relative; z-index: 2; text-align: center; pointer-events: none; padding: 20px; }
+  .ui {
+    position: fixed; inset: 0; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    text-align: center; pointer-events: none; padding: 20px 16px 100px;
+    box-sizing: border-box;
+  }
   h1 {
     font-size: clamp(30px, 7vw, 60px); color: #ff3d77;
     text-shadow: 2px 2px 0 #fff, 0 6px 18px rgba(255,61,119,.35);
@@ -125,14 +130,19 @@
 
   /* mobile responsive */
   @media (max-width: 600px) {
-    h1 { font-size: 34px; }
-    .tag { font-size: 15px; margin-bottom: 18px; }
-    .ui { padding: 12px; }
+    h1 { font-size: 30px; }
+    .tag { font-size: 14px; margin-bottom: 14px; }
+    .ui { padding: 14px 14px 90px; justify-content: flex-start; padding-top: 6vh; gap: 4px; }
+    .tag { margin-bottom: 0; }
     .card { padding: 18px 18px; border-radius: 20px; }
     .card p { font-size: 15px; line-height: 1.65; margin: 9px 0; }
-    #note { margin-top: 14px; max-width: 92vw; }
-    .btn { padding: 15px 28px; font-size: 17px; }
+    #note { margin-top: 14px; max-width: 92vw; margin-bottom: 90px; }
+    .btn { padding: 15px 26px; font-size: 16px; position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); }
+    .btn:hover { transform: translateX(-50%) translateY(-4px) scale(1.05); }
     .blob { opacity: .35; }
+    #feelLabel { top: 20%; font-size: 14px; }
+    #heartText { width: 88vw; }
+    h1 { margin-bottom: 2px; }
   }
   @media (max-height: 700px) {
     #note { margin-top: 10px; }
