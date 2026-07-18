@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Monuuu Khargosh 🐰💕</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; font-family: 'Segoe UI', 'Nunito', sans-serif; }
+  body {
+    background: radial-gradient(circle at 30% 20%, #ffe3f1 0%, #ffd6e8 35%, #e9ddff 70%, #d6e9ff 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative;
+  }
+  #scene { position: fixed; inset: 0; z-index: 1; }
+
+  .blob { position: fixed; border-radius: 50%; filter: blur(40px); opacity: .5; z-index: 0; animation: drift 14s ease-in-out infinite; }
+  .b1 { width: 260px; height: 260px; background: #ffb3d1; top: -60px; left: -40px; }
+  .b2 { width: 320px; height: 320px; background: #c4b5ff; bottom: -80px; right: -60px; animation-delay: -5s; }
+  .b3 { width: 220px; height: 220px; background: #b3e0ff; top: 40%; right: 10%; animation-delay: -9s; }
+  @keyframes drift { 0%,100%{ transform: translate(0,0) scale(1);} 50%{ transform: translate(30px,-30px) scale(1.1);} }
+
+  .ui { position: relative; z-index: 2; text-align: center; pointer-events: none; padding: 20px; }
+  h1 {
+    font-size: clamp(30px, 7vw, 60px); color: #ff3d77;
+    text-shadow: 2px 2px 0 #fff, 0 6px 18px rgba(255,61,119,.35);
+    margin-bottom: 6px; letter-spacing: 1px; font-weight: 800;
+  }
+  .tag { color: #a83f63; font-size: clamp(14px, 3.2vw, 21px); margin-bottom: 28px; font-weight: 600; }
+  .btn {
+    pointer-events: auto; cursor: pointer; border: none; position: relative; overflow: hidden;
+    background: linear-gradient(135deg, #ff8ab5, #ff3d77);
+    color: #fff; font-size: clamp(16px, 3.6vw, 23px); font-weight: 800;
+    padding: 17px 40px; border-radius: 50px; letter-spacing: .5px;
+    box-shadow: 0 12px 28px rgba(255,61,119,.45), inset 0 2px 6px rgba(255,255,255,.4);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 18px 38px rgba(255,61,119,.6); }
+  .btn:active { transform: scale(.95); }
+  .btn::after {
+    content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0;
+    background: rgba(255,255,255,.5); border-radius: 50%; transform: translate(-50%,-50%);
+    transition: width .5s, height .5s, opacity .5s; opacity: 0;
+  }
+  .btn.beep::after { width: 300px; height: 300px; opacity: 1; }
+  .btn.blink { animation: blink 1s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{ box-shadow: 0 12px 28px rgba(255,61,119,.45), inset 0 2px 6px rgba(255,255,255,.4);}
+    50%{ box-shadow: 0 0 0 8px rgba(255,61,119,.25), 0 12px 28px rgba(255,61,119,.6);} }
+
+  #note {
+    position: relative; z-index: 2; margin-top: 26px; max-width: 680px;
+    pointer-events: none; opacity: 0; transform: translateY(24px) scale(.97);
+    transition: opacity .9s ease, transform .9s ease;
+  }
+  #feelLabel {
+    position: fixed; z-index: 5; top: 14%; left: 50%; transform: translateX(-50%);
+    color: #ff3d77; font-weight: 800; font-size: clamp(15px, 4vw, 24px);
+    text-shadow: 1px 1px 0 #fff, 0 3px 10px rgba(255,61,119,.3);
+    text-align: center; opacity: 0; transition: opacity .6s ease; pointer-events: none;
+    padding: 0 16px;
+  }
+  #feelLabel.show { opacity: 1; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{ transform: translateX(-50%) scale(1);} 50%{ transform: translateX(-50%) scale(1.06);} }
+
+  #heartText {
+    position: fixed; z-index: 6; top: 0; left: 0; transform: translate(-50%, -50%);
+    text-align: center; pointer-events: none; opacity: 0; transition: opacity .6s ease;
+    text-shadow: 0 2px 6px rgba(120,0,40,.45); width: min(80vw, 360px);
+  }
+  #heartText .ht-main {
+    display: block; color: #fff; font-weight: 800;
+    font-size: clamp(18px, 5vw, 30px); line-height: 1.25; letter-spacing: .3px;
+  }
+  #heartText .ht-sub {
+    display: block; color: #ffe3f1; font-weight: 600; margin-top: 6px;
+    font-size: clamp(12px, 3.4vw, 17px); line-height: 1.5;
+  }
+  #note.show { opacity: 1; transform: translateY(0) scale(1); }
+  .card {
+    background: rgba(255,255,255,.86); backdrop-filter: blur(10px);
+    border: 2px solid #ffc2da; border-radius: 26px; padding: 26px 32px;
+    box-shadow: 0 16px 40px rgba(255,61,119,.28);
+  }
+  .card p { color: #5a2b3c; font-size: clamp(15px, 3.5vw, 20px); line-height: 1.8; margin: 12px 0; }
+  .card .q { color: #ff3d77; font-weight: 800; font-size: clamp(17px,3.8vw,23px); }
+  .card .en { color: #8a5a9c; font-style: italic; }
+  .hint { color: #c77e98; font-size: 13px; margin-top: 14px; font-style: italic; }
+
+  .heart {
+    position: fixed; z-index: 4; pointer-events: none; font-size: 26px;
+    animation: floatUp 2.6s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translate(-50%, 0) scale(.3) rotate(0); }
+    18% { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -320px) scale(1.4) rotate(22deg); }
+  }
+  .spark { position: fixed; z-index: 3; pointer-events: none; color: #fff; font-size: 14px; animation: tw 1.6s ease-in-out infinite; }
+  @keyframes tw { 0%,100%{ opacity:.2; transform: scale(.8);} 50%{ opacity:1; transform: scale(1.2);} }
+
+  /* intro overlay */
+  #intro {
+    position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center; padding: 24px;
+    background: radial-gradient(circle at 50% 40%, #ffe3f1, #ffd6e8 60%, #e9ddff);
+    transition: opacity .8s ease; pointer-events: auto;
+  }
+  #intro.hide { opacity: 0; pointer-events: none; }
+  .intro-line {
+    font-size: clamp(20px, 6vw, 44px); font-weight: 800; color: #ff3d77;
+    text-shadow: 2px 2px 0 #fff, 0 4px 14px rgba(255,61,119,.3);
+    opacity: 0; transform: translateY(20px); animation: rise .9s ease forwards;
+  }
+  .intro-line.l2 { animation-delay: .8s; color: #a83f63; font-size: clamp(24px,7vw,52px); }
+  .intro-line.l3 { animation-delay: 1.6s; color:#8a5a9c; font-weight:700; font-size: clamp(16px,4vw,26px); }
+  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  .intro-go {
+    margin-top: 40px; opacity: 0; animation: rise .9s ease forwards; animation-delay: 2.4s;
+    pointer-events: auto; cursor: pointer; border: none;
+    background: linear-gradient(135deg, #ff8ab5, #ff3d77); color: #fff;
+    font-size: clamp(15px, 4vw, 20px); font-weight: 800; padding: 14px 34px; border-radius: 50px;
+    box-shadow: 0 10px 24px rgba(255,61,119,.45); transition: transform .15s;
+  }
+  .intro-go:active { transform: scale(.95); }
+
+  /* mobile responsive */
+  @media (max-width: 600px) {
+    h1 { font-size: 34px; }
+    .tag { font-size: 15px; margin-bottom: 18px; }
+    .ui { padding: 12px; }
+    .card { padding: 18px 18px; border-radius: 20px; }
+    .card p { font-size: 15px; line-height: 1.65; margin: 9px 0; }
+    #note { margin-top: 14px; max-width: 92vw; }
+    .btn { padding: 15px 28px; font-size: 17px; }
+    .blob { opacity: .35; }
+  }
+  @media (max-height: 700px) {
+    #note { margin-top: 10px; }
+    .card { padding: 14px 18px; }
+    .card p { margin: 7px 0; }
+  }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <div id="scene"></div>
+  <div id="heartText">
+    <span class="ht-main">I will be there<br>for you forever</span>
+    <span class="ht-sub">so tension mat lena<br>don't make yourself down<br>apne past ko lekar choro sab kuch<br>and we are together 🐰</span>
+  </div>
+  <div id="feelLabel">💗 I'll be there for you forever, Monuuu 💗<br>tension mat lena, apne past ko choro — we are together 🐰</div>
+
+  <div id="intro">
+    <div class="intro-line l1">✨ This is for you, my...</div>
+    <div class="intro-line l2">Monuuu 🐰💗</div>
+    <div class="intro-line l3">— bas ek choti si baat hai dil ki</div>
+    <button class="intro-go" id="introGo">usko padhne ke liye yahan tap karo 💕</button>
+  </div>
+
+  <div class="ui">
+    <h1>Monuuu Khargosh 🐰</h1>
+    <div class="tag">tu meri bestie hai, aur hamesha rahegi 💗</div>
+    <button class="btn" id="magicBtn">✨ Tap karo, surprise hai ✨</button>
+  </div>
+
+  <div id="note">
+    <div class="card">
+      <p class="q">Monuuu... sun na 🐰</p>
+      <p>Tujhe pata hai, jab bhi tu hasti hai na, mera din ban jata hai. I mean it, literally.</p>
+      <p>Main tujhe <b>like</b> karta hoon — par hum dono <b>relationship</b> mein nahi hain, aur main ye force bhi nahi karna chahta.</p>
+      <p>Tu meri best friend hai, meri khargosh... meri <b>peace</b>. Tu mere dil ke sabse close hai, attached hoon yaar tujhse, honestly.</p>
+      <p>Tere friends ke saath milne mein mujhe <b>koi issue nahi</b> — main sabse milne aata hoon, teri duniya ka part banna chahta hoon, control nahi.</p>
+      <p>Jo misunderstanding hui, use main khatam karna chahta hoon. You matter to me more than this fight.</p>
+      <p class="en">"Tu sochti hai na kabhi ki main kya feel karta hoon? Bas itna jaan le — tu special hai, really special."</p>
+      <p class="q">Tu hass de na bas... tera mood set ho jaye, toh meri sabse badi fight khtm 💕</p>
+      <p class="en">Teri aankhon mein bas main hi dikhta hoon, aur teri baaton ka wo halka sa pyaar — I can't stop thinking about your lips when you smile, honestly. </p>
+      <p class="en">Teri smile meri favourite addiction hai, Monuu... attached hoon yaar, teri eyes aur teri baatein dono mere dil ke bahut close hain. 🐰💗</p>
+      <p class="hint">— meri pyri <span style="color:#ff3d77;font-weight:800;">Mangla</span> 😘</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+  <script>
+    if (typeof THREE === 'undefined') {
+      document.querySelector('.tag').textContent = '3D fail: three.min.js same folder mein hona chahiye 🐰';
+    } else {
+    // ---------- SCENE ----------
+    const sceneEl = document.getElementById('scene');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 100);
+    camera.position.set(0, 1.2, 6.4);
+
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    sceneEl.appendChild(renderer.domElement);
+
+    const light = new THREE.DirectionalLight(0xffffff, 1.25);
+    light.position.set(3, 6, 5);
+    light.castShadow = true;
+    scene.add(light);
+    scene.add(new THREE.AmbientLight(0xffe0ef, 0.9));
+    const rim = new THREE.PointLight(0xff9ec9, 0.9, 20);
+    rim.position.set(-4, 2, 3);
+    scene.add(rim);
+
+    // soft shadow ground
+    const ground = new THREE.Mesh(
+      new THREE.CircleGeometry(3.2, 48),
+      new THREE.ShadowMaterial({ opacity: 0.18 })
+    );
+    ground.rotation.x = -Math.PI/2;
+    ground.position.y = -1.15;
+    ground.receiveShadow = true;
+    scene.add(ground);
+    const glow = new THREE.Mesh(
+      new THREE.CircleGeometry(2.6, 48),
+      new THREE.MeshBasicMaterial({ color: 0xffc2dd, transparent: true, opacity: 0.35 })
+    );
+    glow.rotation.x = -Math.PI/2;
+    glow.position.y = -1.14;
+    scene.add(glow);
+
+    // particles
+    const pCount = 90;
+    const pGeo = new THREE.BufferGeometry();
+    const pos = new Float32Array(pCount*3);
+    for (let i=0;i<pCount;i++){
+      pos[i*3]   = (Math.random()-0.5)*10;
+      pos[i*3+1] = Math.random()*6 - 1;
+      pos[i*3+2] = (Math.random()-0.5)*6 - 1;
+    }
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos,3));
+    const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color:0xffffff, size:0.06, transparent:true, opacity:0.7 }));
+    scene.add(particles);
+
+    // ---------- REALISTIC-ISH RABBIT ----------
+    function furTexture(baseHex) {
+      const c = document.createElement('canvas'); c.width = c.height = 128;
+      const x = c.getContext('2d');
+      x.fillStyle = baseHex; x.fillRect(0,0,128,128);
+      for (let i=0;i<2600;i++){
+        const r = Math.random()*2+0.5;
+        x.fillStyle = `rgba(255,255,255,${Math.random()*0.12})`;
+        x.beginPath(); x.arc(Math.random()*128, Math.random()*128, r, 0, 7); x.fill();
+        x.fillStyle = `rgba(0,0,0,${Math.random()*0.06})`;
+        x.beginPath(); x.arc(Math.random()*128, Math.random()*128, r, 0, 7); x.fill();
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      return t;
+    }
+
+    function makeRabbit(scale, bodyHex, earHex) {
+      const g = new THREE.Group();
+      const fur = furTexture(bodyHex);
+      const bodyMat = new THREE.MeshStandardMaterial({ map: fur, color: 0xffffff, roughness: 0.85, metalness: 0.0 });
+      const earMat  = new THREE.MeshStandardMaterial({ color: earHex, roughness: 0.8 });
+      const pinkMat = new THREE.MeshStandardMaterial({ color: 0xffb6c1, roughness: 0.6 });
+
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.9, 48, 48), bodyMat);
+      body.scale.set(1, 1.18, 0.92);
+      body.castShadow = true; g.add(body);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.6, 48, 48), bodyMat);
+      head.position.set(0, 1.02, 0.12); head.castShadow = true; g.add(head);
+
+      // snout
+      const snout = new THREE.Mesh(new THREE.SphereGeometry(0.32, 32, 32), bodyMat);
+      snout.position.set(0, 0.82, 0.42); snout.scale.set(1,0.8,1); g.add(snout);
+
+      for (const s of [-1, 1]) {
+        const ear = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.75, 10, 20), earMat);
+        ear.position.set(0.27*s, 1.72, 0); ear.rotation.z = 0.16*s; ear.castShadow = true; g.add(ear);
+        const inner = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.55, 10, 20), pinkMat);
+        inner.position.set(0.29*s, 1.74, 0.08); inner.rotation.z = 0.16*s; g.add(inner);
+      }
+      for (const s of [-1, 1]) {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.1, 24, 24),
+          new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.25 }));
+        eye.position.set(0.22*s, 1.06, 0.52); g.add(eye);
+        const shine = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+        shine.position.set(0.25*s, 1.1, 0.6); g.add(shine);
+      }
+      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.07, 20, 20), pinkMat);
+      nose.position.set(0, 0.86, 0.7); g.add(nose);
+      // mouth
+      const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.012, 8, 16, Math.PI),
+        new THREE.MeshStandardMaterial({ color: 0xcc7a90 }));
+      mouth.position.set(0, 0.74, 0.68); mouth.rotation.x = Math.PI; g.add(mouth);
+      for (const s of [-1, 1]) {
+        const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 20),
+          new THREE.MeshStandardMaterial({ color: 0xff9ec2, transparent: true, opacity: 0.55 }));
+        cheek.position.set(0.35*s, 0.82, 0.48); g.add(cheek);
+      }
+      // little paws
+      for (const s of [-1, 1]) {
+        const paw = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 20), bodyMat);
+        paw.position.set(0.4*s, -0.55, 0.5); paw.scale.set(1,0.7,1); g.add(paw);
+      }
+      g.scale.setScalar(scale);
+      return g;
+    }
+
+    const rabbitA = makeRabbit(1.0, '#fdeef6', 0xffd6e8);
+    const rabbitB = makeRabbit(0.84, '#e3f1ff', 0xb3d8ff);
+    rabbitA.position.set(-1.15, -0.6, 0);
+    rabbitB.position.set(1.25, -0.6, -0.2);
+    rabbitB.rotation.y = -0.4;
+    scene.add(rabbitA, rabbitB);
+
+    // ---------- HEART BUBBLE ----------
+    const heartShape = new THREE.Shape();
+    const x0=0,y0=0;
+    heartShape.moveTo(x0, y0+0.3);
+    heartShape.bezierCurveTo(x0, y0+0.3, x0-0.3, y0+0.55, x0-0.3, y0+0.25);
+    heartShape.bezierCurveTo(x0-0.3, y0, x0, y0-0.1, x0, y0-0.35);
+    heartShape.bezierCurveTo(x0, y0-0.1, x0+0.3, y0, x0+0.3, y0+0.25);
+    heartShape.bezierCurveTo(x0+0.3, y0+0.55, x0, y0+0.3, x0, y0+0.3);
+    const heartGeo = new THREE.ExtrudeGeometry(heartShape, { depth: 0.12, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3 });
+
+    function makeHeart(color) {
+      const m = new THREE.Mesh(heartGeo, new THREE.MeshStandardMaterial({ color, roughness: 0.4, emissive: color, emissiveIntensity: 0.2 }));
+      m.scale.setScalar(0.5);
+      return m;
+    }
+
+    const bubble = new THREE.Group();
+    const bubbleSphere = new THREE.Mesh(
+      new THREE.SphereGeometry(0.7, 32, 32),
+      new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.25, roughness: 0, transmission: 0.9, thickness: 0.5 })
+    );
+    bubble.add(bubbleSphere);
+    for (let i=0;i<7;i++){
+      const h = makeHeart([0xff5c8a,0xff8ab5,0xffb3d1,0xc4b5ff][i%4]);
+      const a = (i/7)*Math.PI*2;
+      h.position.set(Math.cos(a)*0.3, Math.sin(a)*0.3, Math.sin(a*2)*0.2);
+      bubble.add(h);
+    }
+    bubble.position.set(0, 1.4, 0.5);
+    bubble.visible = false;
+    scene.add(bubble);
+
+    // ---------- ANIMATION ----------
+    let kissing = false, kissStart = 0, bubblePopped = false;
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = performance.now() * 0.001;
+      particles.rotation.y = t * 0.05;
+
+      rabbitA.position.y = -0.6 + Math.sin(t*2)*0.06;
+      rabbitB.position.y = -0.6 + Math.sin(t*2 + 1)*0.06;
+      rabbitA.rotation.y = Math.sin(t)*0.15;
+      rabbitB.rotation.y = -0.4 + Math.sin(t+1)*0.15;
+
+      if (kissing) {
+        const k = Math.min(1, (performance.now() - kissStart)/600);
+        rabbitA.position.x = -1.15 + 0.52*k;
+        rabbitB.position.x = 1.25 - 0.57*k;
+        rabbitA.position.y = -0.6 + Math.sin(t*2)*0.06 + 0.2*k;
+        rabbitB.position.y = -0.6 + Math.sin(t*2+1)*0.06 + 0.2*k;
+      }
+
+      if (bubble.visible && !bubblePopped) {
+        bubble.position.y = 1.4 + Math.sin(t*3)*0.1;
+        bubble.rotation.y = t;
+        bubbleSphere.scale.setScalar(1 + Math.sin(t*4)*0.05);
+      }
+      if (bubblePopped) {
+        bubble.children.forEach((c, i) => {
+          if (i === 0) return;
+          c.position.y += 0.02 + i*0.002;
+          c.rotation.z += 0.03;
+          c.material.opacity = (c.material.opacity ?? 1) - 0.01;
+        });
+      }
+
+      if (bigHeart.visible) {
+        bigHeart.position.y = 1.0 + Math.sin(t*2)*0.06;
+        if (heartGrowing) {
+          const s = Math.min(1.15, bigHeart.scale.x + 0.02);
+          bigHeart.scale.setScalar(s);
+          if (s >= 1.15) heartGrowing = false;
+        } else {
+          bigHeart.scale.setScalar(1.15 + Math.sin(t*2)*0.04);
+        }
+        // place HTML text exactly on the heart (project 3D -> screen)
+        const v = new THREE.Vector3(0, 1.0, 1);
+        v.project(camera);
+        const sx = (v.x * 0.5 + 0.5) * innerWidth;
+        const sy = (-v.y * 0.5 + 0.5) * innerHeight;
+        heartTextEl.style.left = sx + 'px';
+        heartTextEl.style.top = sy + 'px';
+        heartTextEl.style.opacity = heartGrowing ? 0 : 1;
+      }
+      renderer.render(scene, camera);
+    }
+
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth/innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    // ---------- BEEP SOUND ----------
+    let actx;
+    function beep() {
+      try {
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(880, actx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(1320, actx.currentTime + 0.12);
+        g.gain.setValueAtTime(0.0001, actx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.25, actx.currentTime + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.4);
+        o.connect(g); g.connect(actx.destination);
+        o.start(); o.stop(actx.currentTime + 0.42);
+      } catch(e) {}
+    }
+
+    // ---------- BIG ANIMATED HEART (step 1) ----------
+    const bigHeart = new THREE.Mesh(
+      heartGeo,
+      new THREE.MeshStandardMaterial({ color: 0xff3d77, roughness: 0.35, emissive: 0xff3d77, emissiveIntensity: 0.3 })
+    );
+    bigHeart.scale.setScalar(0.01);
+    bigHeart.position.set(0, 1.0, 1);
+    bigHeart.visible = false;
+    scene.add(bigHeart);
+    let heartGrowing = false;
+
+    const heartTextEl = document.getElementById('heartText');
+
+    animate();
+
+    // ---------- INTERACTION ----------
+    const btn = document.getElementById('magicBtn');
+    const note = document.getElementById('note');
+    const feelLabel = document.getElementById('feelLabel');
+    let step = 1;
+
+    function spawnHearts(x, y) {
+      const emojis = ['💗','💕','💖','🐰','🌸','💞','🐇','✨','💝'];
+      for (let i=0; i<18; i++) {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        h.style.left = (x + (Math.random()*150-75)) + 'px';
+        h.style.top = (y + (Math.random()*50-25)) + 'px';
+        h.style.fontSize = (20 + Math.random()*26) + 'px';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 2700);
+      }
+    }
+    function spawnSparks() {
+      for (let i=0;i<24;i++){
+        const s = document.createElement('div');
+        s.className = 'spark'; s.textContent = '✦';
+        s.style.left = (Math.random()*innerWidth) + 'px';
+        s.style.top = (Math.random()*innerHeight) + 'px';
+        s.style.color = ['#ff8ab5','#ffd6e8','#c4b5ff'][i%3];
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 1600);
+      }
+    }
+
+    document.getElementById('introGo').addEventListener('click', () => {
+      document.getElementById('intro').classList.add('hide');
+    });
+
+    btn.addEventListener('click', (e) => {
+      beep();
+      btn.classList.add('beep');
+      setTimeout(() => btn.classList.remove('beep'), 500);
+      spawnHearts(e.clientX, e.clientY);
+      spawnSparks();
+
+      if (step === 1) {
+        // STEP 1: rabbits come close + big animated heart forms, then text appears
+        kissing = true; kissStart = performance.now();
+        bigHeart.visible = true; heartGrowing = true;
+        heartTextEl.style.opacity = 0;
+        feelLabel.classList.add('show');
+        btn.textContent = '💌 Read more feelings? Click once again';
+        btn.classList.add('blink');
+        step = 2;
+
+        let c = 0;
+        const iv = setInterval(() => {
+          spawnHearts(innerWidth/2, innerHeight*0.4);
+          if (++c > 5) clearInterval(iv);
+        }, 380);
+        return;
+      }
+
+      // STEP 2: open the shayari card
+      feelLabel.classList.remove('show');
+      btn.classList.remove('blink');
+      note.classList.add('show');
+      btn.textContent = '💖 Monuuu, tu bestie hai meri 💖';
+      let c = 0;
+      const iv = setInterval(() => {
+        spawnHearts(innerWidth/2, innerHeight*0.42);
+        if (++c > 7) clearInterval(iv);
+      }, 360);
+    });
+    }
+  </script>
+</body>
+</html>
+
